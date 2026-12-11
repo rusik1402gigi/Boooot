@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b11">
+  <title>Glass Player</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◖</span><span>GLASS<span class="brand-light">PLAYER</span></span></div>
+      <button class="icon-btn" id="addBtn" aria-label="Добавить музыку" title="Добавить музыку">＋</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR PERSONAL SOUNDSPACE</p>
+      <h1>Музыка.<br><span>Без лишнего.</span></h1>
+      <p class="sub">Твой плейлист в жидком стекле.</p>
+    </section>
+
+    <section class="player glass">
+      <div class="cover-wrap">
+        <div class="cover" id="cover"><div class="cover-orb"></div><span class="cover-note">♫</span></div>
+        <div class="playing-pill"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span id="stateLabel">ГОТОВ К ВОСПРОИЗВЕДЕНИЮ</span></div>
+      </div>
+      <div class="track-meta">
+        <div class="track-copy"><h2 id="trackTitle">Выбери свой трек</h2><p id="trackArtist">Добавь аудиофайлы, чтобы начать</p></div>
+        <button class="subtle-btn" id="favoriteBtn" aria-label="Избранное">♡</button>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+      <div class="timeline">
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Перемотка">
+        <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="control small" id="shuffleBtn" aria-label="Перемешать">⤨</button>
+        <button class="control" id="prevBtn" aria-label="Предыдущий трек">⏮</button>
+        <button class="control play" id="playBtn" aria-label="Воспроизвести">▶</button>
+        <button class="control" id="nextBtn" aria-label="Следующий трек">⏭</button>
+        <button class="control small" id="repeatBtn" aria-label="Повтор">↻</button>
+      </div>
+      <div class="volume-row"><span>ТИШЕ</span><input id="volume" type="range" min="0" max="1" step=".01" value=".85" aria-label="Громкость"><span>ГРОМЧЕ</span></div>
+    </section>
+
+    <section class="playlist-section">
+      <div class="section-head"><div><p class="eyebrow">YOUR LIBRARY</p><h3>Очередь <span id="trackCount">0</span></h3></div><button class="text-btn" id="clearBtn">Очистить</button></div>
+      <div class="playlist glass" id="playlist">
+        <div class="empty"><span>♫</span><b>Здесь пока тихо</b><small>Нажми «＋» и добавь музыку с устройства</small></div>
+      </div>
+    </section>
+    <footer>LIQUID GLASS EXPERIENCE <span>•</span> MADE FOR TELEGRAM</footer>
+  </main>
+  <input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple hidden>
+  <script src="app.js"></script>
+</body>
+</html>
